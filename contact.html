@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Tsugengo Language School</title>
+    <style>
+        /* Color Palette matching Tsugengo branding */
+        :root {
+            --navy: #14243e;
+            --navy-soft: #1e3354;
+            --blue: #0086c9;
+            --blue-light: #e6f4fb;
+            --orange: #f47920;
+            --orange-light: #fef1e6;
+            --bg: #f7f9fc;
+            --surface: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #556275;
+            --border: rgba(20, 36, 62, 0.08);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-soft: 0 10px 30px rgba(20, 36, 62, 0.06);
+            --shadow-hover: 0 18px 40px rgba(20, 36, 62, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", "Segoe UI", "Hiragino Sans", "Yu Gothic", system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: 0.6px;
+        }
+
+        .logo-link img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Desktop Nav */
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--blue-light);
+            color: var(--blue);
+        }
+
+        nav a.active {
+            background-color: var(--navy);
+            color: #ffffff;
+        }
+
+        /* Animated Hamburger Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(20, 36, 62, 0.05);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-toggle:hover {
+            background-color: var(--blue-light);
+            border-color: rgba(0, 134, 201, 0.25);
+        }
+
+        .hamburger-line {
+            width: 20px;
+            height: 2.2px;
+            background-color: var(--navy);
+            border-radius: 999px;
+            transform-origin: center;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease;
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(1) {
+            transform: translateY(7.2px) rotate(45deg);
+            background-color: var(--orange);
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0.4);
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(3) {
+            transform: translateY(-7.2px) rotate(-45deg);
+            background-color: var(--orange);
+        }
+
+        /* Subtle backdrop when mobile menu is open */
+        .nav-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 36, 62, 0.28);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 900;
+        }
+
+        .nav-backdrop.open {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 134, 201, 0.08), transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(244, 121, 32, 0.08), transparent 40%),
+                var(--bg);
+            padding: 3.25rem 1.25rem 2.25rem;
+            text-align: center;
+        }
+
+        .page-hero-inner {
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        .tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.95rem;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            margin-bottom: 0.9rem;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2rem, 4.2vw, 3rem);
+            color: var(--navy);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+
+        .page-hero h1 span {
+            color: var(--blue);
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            font-size: 1.03rem;
+        }
+
+        /* Contact Content */
+        .section {
+            padding: 1.75rem 1.25rem 4.25rem;
+        }
+
+        .section-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .panel-card h2 {
+            color: var(--navy);
+            font-size: 1.35rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .panel-subtitle {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            background: var(--surface);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.7rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--orange);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(244, 121, 32, 0.28);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 24px rgba(244, 121, 32, 0.36);
+        }
+
+        .form-status {
+            margin-top: 0.85rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            min-height: 1.35rem;
+        }
+
+        .form-status.success {
+            color: #0f766e;
+        }
+
+        .form-status.error {
+            color: #b91c1c;
+        }
+
+        /* Info Cards Column */
+        .info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.4rem 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background-color: var(--blue-light);
+            color: var(--blue);
+            margin-bottom: 0.45rem;
+        }
+
+        .card-badge.orange {
+            background-color: var(--orange-light);
+            color: var(--orange);
+        }
+
+        .info-card h3 {
+            color: var(--navy);
+            font-size: 1.12rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 1.25rem;
+            font-size: 0.92rem;
+        }
+
+        footer strong {
+            color: #ffffff;
+        }
+
+        /* Tablet View */
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile View */
+        @media (max-width: 640px) {
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            nav {
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 1rem;
+                right: 1rem;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                box-shadow: 0 20px 40px rgba(20, 36, 62, 0.16);
+                padding: 0.85rem;
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+                transform-origin: top center;
+                pointer-events: none;
+                visibility: hidden;
+                transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+                z-index: 1001;
+            }
+
+            nav.open {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                pointer-events: auto;
+                visibility: visible;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+            }
+
+            nav ul li {
+                opacity: 0;
+                transform: translateY(6px);
+                transition: opacity 0.22s ease, transform 0.25s ease;
+            }
+
+            nav.open ul li {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            nav.open ul li:nth-child(1) { transition-delay: 0.04s; }
+            nav.open ul li:nth-child(2) { transition-delay: 0.08s; }
+            nav.open ul li:nth-child(3) { transition-delay: 0.12s; }
+            nav.open ul li:nth-child(4) { transition-delay: 0.16s; }
+
+            nav a {
+                display: block;
+                padding: 0.8rem 1rem;
+                border-radius: 12px;
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            .panel-card {
+                padding: 1.35rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/TsugengoLogo1.webp" alt="Tsugengo Logo">
+                <span>TSUGENGO</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="Lesson.html">Lessons</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="page-hero-inner">
+                <span class="tagline">Contact Us &bull; お問い合わせ</span>
+                <h1>Get in Touch With <span>Tsugengo</span></h1>
+                <p>Have a question about English or Japanese lessons, scheduling, or getting started? Send us a message below.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-inner">
+                <div class="contact-grid">
+                    <section class="panel-card" aria-label="Contact form">
+                        <h2>Send a Message</h2>
+                        <p class="panel-subtitle">Fill out the form and we will get back to you with lesson details.</p>
+
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nameInput">Your Name</label>
+                                    <input type="text" id="nameInput" name="name" placeholder="Your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emailInput">Email Address</label>
+                                    <input type="email" id="emailInput" name="email" placeholder="you@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="courseSelect">Course Interest</label>
+                                <select id="courseSelect" name="course">
+                                    <option value="English Courses (英語コース)">English Courses (英語コース)</option>
+                                    <option value="Japanese Courses (日本語コース)">Japanese Courses (日本語コース)</option>
+                                    <option value="Both English & Japanese">Both English &amp; Japanese</option>
+                                    <option value="General Question">General Question</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="messageInput">Message</label>
+                                <textarea id="messageInput" name="message" rows="4" placeholder="Tell us about your current level or questions..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            <div class="form-status" id="formStatus" role="status"></div>
+                        </form>
+                    </section>
+
+                    <div class="info-stack">
+                        <article class="info-card">
+                            <span class="card-badge">メール</span>
+                            <h3>Email</h3>
+                            <p>info@tsugengo-school.example</p>
+                        </article>
+
+                        <article class="info-card">
+                            <span class="card-badge orange">レッスン時間</span>
+                            <h3>Lesson Hours</h3>
+                            <p>Monday &ndash; Saturday &bull; 9:00 AM &ndash; 7:00 PM</p>
+                        </article>
+
+                        <article class="info-card">
+                            <span class="card-badge">対応言語</span>
+                            <h3>Languages Offered</h3>
+                            <p>English (英語) &amp; Japanese (日本語) for beginners through conversation practice.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Tsugengo Language School</strong>. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* Mobile Hamburger Menu + Scroll Lock */
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        const navBackdrop = document.getElementById('navBackdrop');
+
+        let scrollPosition = 0;
+
+        function lockScroll() {
+            scrollPosition = window.scrollY || window.pageYOffset;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollPosition}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
+        }
+
+        function unlockScroll() {
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+            window.scrollTo(0, scrollPosition);
+        }
+
+        function setMenuState(open) {
+            if (window.innerWidth > 640) {
+                mainNav.classList.remove('open');
+                menuToggle.classList.remove('active');
+                navBackdrop.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                if (document.body.style.position === 'fixed') {
+                    unlockScroll();
+                }
+                return;
+            }
+
+            mainNav.classList.toggle('open', open);
+            menuToggle.classList.toggle('active', open);
+            navBackdrop.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+
+            if (open) {
+                lockScroll();
+            } else if (document.body.style.position === 'fixed') {
+                unlockScroll();
+            }
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = !mainNav.classList.contains('open');
+            setMenuState(isOpen);
+        });
+
+        navBackdrop.addEventListener('click', () => {
+            setMenuState(false);
+        });
+
+        mainNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (mainNav.classList.contains('open')) {
+                    setMenuState(false);
+                }
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 640 && mainNav.classList.contains('open')) {
+                setMenuState(false);
+            }
+        });
+
+        /* Contact Form Handler */
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('nameInput').value.trim();
+            const emailVal = document.getElementById('emailInput').value.trim();
+            const courseVal = document.getElementById('courseSelect').value;
+            const messageVal = document.getElementById('messageInput').value.trim();
+
+            if (!nameVal || !emailVal || !messageVal) {
+                formStatus.textContent = 'Please fill in your name, email, and message.';
+                formStatus.className = 'form-status error';
+                return;
+            }
+
+            formStatus.textContent = `Thanks, ${nameVal}! Your note about ${courseVal} is ready.`;
+            formStatus.className = 'form-status success';
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>

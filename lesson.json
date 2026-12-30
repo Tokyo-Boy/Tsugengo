@@ -1,0 +1,151 @@
+{
+  "daysOff": [
+    "2027-01-01",
+    "2027-01-11",
+    "2027-02-11",
+    "2027-02-23"
+  ],
+  "teachers": [
+    {
+      "id": "kenji",
+      "name": "Kenji Sato",
+      "nameJp": "佐藤 健司",
+      "language": "Japanese",
+      "badge": "日本語 • Native Speaker",
+      "image": "images/teacher-kenji.webp",
+      "specialty": "Beginner Japanese, Kanji basics & daily conversation",
+      "experience": "6 years teaching",
+      "bio": "Kenji helps beginners feel comfortable speaking Japanese right from day one. His lessons focus on practical phrases, polite vs. casual speech, and cultural context you can actually use.",
+      "focus": [
+        "Hiragana & Katakana foundations",
+        "Everyday travel & cafe conversation",
+        "Natural pronunciation & pitch"
+      ],
+      "availableSlots": [
+        { "day": "Monday", "time": "10:00 AM" },
+        { "day": "Wednesday", "time": "02:00 PM" },
+        { "day": "Friday", "time": "05:00 PM" }
+      ],
+      "scheduledLessons": [
+        {
+          "date": "2026-12-14",
+          "day": "Monday",
+          "time": "10:00 AM",
+          "topic": "Greetings & Self-Introductions",
+          "status": "previous",
+          "notes": "Practiced 自己紹介 (jikoshoukai) and polite endings (-masu / -desu). Review Hiragana rows あ–と."
+        },
+        {
+          "date": "2026-12-21",
+          "day": "Monday",
+          "time": "10:00 AM",
+          "topic": "Ordering Food & Numbers",
+          "status": "previous",
+          "notes": "Covered 〜をください and counting items. Keep practicing numbers 1–100 out loud."
+        },
+        {
+          "date": "2027-01-04",
+          "day": "Monday",
+          "time": "10:00 AM",
+          "topic": "Katakana & Everyday Phrases",
+          "status": "upcoming",
+          "notes": "Bring your Katakana chart; we will read menu and travel words."
+        },
+        {
+          "date": "2027-01-06",
+          "day": "Wednesday",
+          "time": "02:00 PM",
+          "topic": "Asking Directions & Stations",
+          "status": "upcoming",
+          "notes": "Focus on where/here/there words (ここ・そこ・あそこ) and station signs."
+        }
+      ]
+    },
+    {
+      "id": "maya",
+      "name": "Maya Thompson",
+      "nameJp": "マヤ・トンプソン",
+      "language": "English",
+      "badge": "英語 • Conversation Coach",
+      "image": "images/teacher-maya.webp",
+      "specialty": "English speaking confidence, listening & school prep",
+      "experience": "5 years teaching",
+      "bio": "Maya creates relaxed, interactive English lessons that take the stress out of speaking. She uses real-life scenarios and clear feedback so students build fluency step by step.",
+      "focus": [
+        "Natural speaking & phrasing",
+        "Listening comprehension",
+        "Reading & writing structure"
+      ],
+      "availableSlots": [
+        { "day": "Tuesday", "time": "11:00 AM" },
+        { "day": "Thursday", "time": "03:30 PM" },
+        { "day": "Saturday", "time": "01:00 PM" }
+      ],
+      "scheduledLessons": [
+        {
+          "date": "2026-12-15",
+          "day": "Tuesday",
+          "time": "11:00 AM",
+          "topic": "Talking About Hobbies & Routines",
+          "status": "previous",
+          "notes": "Worked on simple present tense and connecting ideas with 'because' and 'usually'."
+        },
+        {
+          "date": "2026-12-22",
+          "day": "Tuesday",
+          "time": "11:00 AM",
+          "topic": "Listening & Asking Follow-Up Questions",
+          "status": "previous",
+          "notes": "Practiced natural responses in short dialogues. Write 5 questions to ask in class."
+        },
+        {
+          "date": "2027-01-05",
+          "day": "Tuesday",
+          "time": "11:00 AM",
+          "topic": "Travel & Making Plans",
+          "status": "upcoming",
+          "notes": "Role-play booking tickets, asking for recommendations, and confirming times."
+        }
+      ]
+    },
+    {
+      "id": "hana",
+      "name": "Hana Takahashi",
+      "nameJp": "高橋 花",
+      "language": "Japanese & English",
+      "badge": "バイリンガル • Bilingual",
+      "image": "images/teacher-hana.webp",
+      "specialty": "Bilingual bridge lessons for both English & Japanese learners",
+      "experience": "4 years teaching",
+      "bio": "Having studied in both Japan and the U.S., Hana understands the exact grammar patterns and expressions that trip learners up. She helps students connect both languages smoothly.",
+      "focus": [
+        "Grammar explained simply",
+        "Cultural etiquette & idioms",
+        "Step-by-step intermediate practice"
+      ],
+      "availableSlots": [
+        { "day": "Wednesday", "time": "11:30 AM" },
+        { "day": "Friday", "time": "02:30 PM" },
+        { "day": "Saturday", "time": "10:30 AM" }
+      ],
+      "scheduledLessons": [
+        {
+          "date": "2026-12-16",
+          "day": "Wednesday",
+          "time": "11:30 AM",
+          "topic": "Nuance & Expressing Opinions Politely",
+          "status": "previous",
+          "notes": "Compared direct vs. softened phrasing in English and Japanese."
+        },
+        {
+          "date": "2027-01-06",
+          "day": "Wednesday",
+          "time": "11:30 AM",
+          "topic": "Particles & Sentence Connectors",
+          "status": "upcoming",
+          "notes": "Review は vs. が in context and practice short summary sentences."
+        }
+      ]
+    }
+  ]
+}

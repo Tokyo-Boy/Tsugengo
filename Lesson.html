@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons | Tsugengo Language School</title>
+    <style>
+        /* Color Palette matching Tsugengo branding */
+        :root {
+            --navy: #14243e;
+            --navy-soft: #1e3354;
+            --blue: #0086c9;
+            --blue-light: #e6f4fb;
+            --orange: #f47920;
+            --orange-light: #fef1e6;
+            --bg: #f7f9fc;
+            --surface: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #556275;
+            --border: rgba(20, 36, 62, 0.08);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-soft: 0 10px 30px rgba(20, 36, 62, 0.06);
+            --shadow-hover: 0 18px 40px rgba(20, 36, 62, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", "Segoe UI", "Hiragino Sans", "Yu Gothic", system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: 0.6px;
+        }
+
+        .logo-link img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Desktop Nav */
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--blue-light);
+            color: var(--blue);
+        }
+
+        nav a.active {
+            background-color: var(--navy);
+            color: #ffffff;
+        }
+
+        /* Animated Hamburger Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(20, 36, 62, 0.05);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-toggle:hover {
+            background-color: var(--blue-light);
+            border-color: rgba(0, 134, 201, 0.25);
+        }
+
+        .hamburger-line {
+            width: 20px;
+            height: 2.2px;
+            background-color: var(--navy);
+            border-radius: 999px;
+            transform-origin: center;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease;
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(1) {
+            transform: translateY(7.2px) rotate(45deg);
+            background-color: var(--orange);
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0.4);
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(3) {
+            transform: translateY(-7.2px) rotate(-45deg);
+            background-color: var(--orange);
+        }
+
+        /* Subtle backdrop when mobile menu is open */
+        .nav-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 36, 62, 0.28);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 900;
+        }
+
+        .nav-backdrop.open {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Page Header */
+        .page-hero {
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 134, 201, 0.08), transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(244, 121, 32, 0.08), transparent 40%),
+                var(--bg);
+            padding: 3rem 1.25rem 2.25rem;
+            text-align: center;
+        }
+
+        .page-hero-inner {
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        .tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.95rem;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            margin-bottom: 0.9rem;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2rem, 4.2vw, 3rem);
+            color: var(--navy);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+
+        .page-hero h1 span {
+            color: var(--orange);
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            font-size: 1.03rem;
+        }
+
+        /* Main Sections */
+        .section {
+            padding: 1.75rem 1.25rem 4rem;
+        }
+
+        .section-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* Top Picker: Teacher List + Teacher Bio */
+        .teacher-top-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+            margin-bottom: 1.75rem;
+        }
+
+        .teacher-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .teacher-option {
+            width: 100%;
+            text-align: left;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.95rem 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            font-family: inherit;
+        }
+
+        .teacher-option:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+            border-color: rgba(0, 134, 201, 0.35);
+        }
+
+        .teacher-option.active {
+            border-color: var(--blue);
+            background: linear-gradient(180deg, #ffffff 0%, #f2f9fd 100%);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Circular Teacher Avatars */
+        .avatar-circle {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--blue-light);
+            background: var(--blue-light);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .avatar-circle.orange-ring {
+            border-color: var(--orange-light);
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .option-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .option-meta strong {
+            color: var(--navy);
+            font-size: 1.02rem;
+        }
+
+        .option-meta span {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.85rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 1.35rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.25rem;
+        }
+
+        .detail-avatar {
+            width: 104px;
+            height: 104px;
+            min-width: 104px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--blue-light);
+            background: var(--blue-light);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+
+        .detail-avatar.orange-ring {
+            border-color: var(--orange-light);
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        .detail-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.28rem 0.75rem;
+            border-radius: 999px;
+            background-color: var(--blue-light);
+            color: var(--blue);
+            margin-bottom: 0.4rem;
+        }
+
+        .card-badge.orange {
+            background-color: var(--orange-light);
+            color: var(--orange);
+        }
+
+        .detail-title h2 {
+            font-size: 1.65rem;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .detail-title .jp-name {
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+
+        .detail-title .experience {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .detail-bio {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .focus-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .focus-list li {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--navy);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        /* Scheduler + Right-Side Calendar Grid */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 1.5rem;
+            align-items: start;
+            margin-bottom: 1.75rem;
+        }
+
+        .panel-title {
+            color: var(--navy);
+            font-size: 1.3rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .panel-subtitle {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .slots-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .slot-btn {
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            color: var(--navy);
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.18s ease;
+        }
+
+        .slot-btn:hover {
+            border-color: var(--blue);
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .slot-btn.selected {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #ffffff;
+        }
+
+        .active-lesson-banner {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--orange);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.94rem;
+            color: var(--navy);
+        }
+
+        .active-lesson-banner span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.86rem;
+            margin-top: 0.15rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .form-group label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.94rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            background: var(--surface);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.45rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--orange);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(244, 121, 32, 0.25);
+        }
+
+        .btn-small {
+            padding: 0.45rem 0.8rem;
+            font-size: 0.84rem;
+            border-radius: 9px;
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .feedback-msg {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-height: 1.3rem;
+        }
+
+        .feedback-msg.ok {
+            color: #0f766e;
+        }
+
+        .feedback-msg.err {
+            color: #b91c1c;
+        }
+
+        /* Calendar Card (Right Side) */
+        .calendar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-top h2 {
+            font-size: 1.25rem;
+            color: var(--navy);
+        }
+
+        .cal-nav-group {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .cal-nav-btn {
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            color: var(--navy);
+            border-radius: 10px;
+            padding: 0.45rem 0.8rem;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .cal-nav-btn:hover {
+            background: var(--blue-light);
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .cal-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 0.35rem;
+        }
+
+        .dot-lesson {
+            background: var(--blue);
+        }
+
+        .dot-off {
+            background: var(--orange);
+        }
+
+        .cal-weekdays,
+        .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.35rem;
+        }
+
+        .cal-weekdays div {
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding-bottom: 0.35rem;
+        }
+
+        .cal-day {
+            min-height: 54px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            padding: 0.35rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-family: inherit;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .cal-day:hover:not(.empty) {
+            border-color: var(--navy);
+            transform: translateY(-1px);
+        }
+
+        .cal-day.empty {
+            background: transparent;
+            border-color: transparent;
+            cursor: default;
+        }
+
+        .cal-day .day-num {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .cal-day .day-tag {
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 0.08rem 0.35rem;
+            border-radius: 999px;
+            line-height: 1.25;
+        }
+
+        .cal-day.has-lesson {
+            background: var(--blue-light);
+            border-color: rgba(0, 134, 201, 0.4);
+        }
+
+        .cal-day.has-lesson .day-tag {
+            background: var(--blue);
+            color: #ffffff;
+        }
+
+        .cal-day.day-off {
+            background: var(--orange-light);
+            border-color: rgba(244, 121, 32, 0.45);
+        }
+
+        .cal-day.day-off .day-tag {
+            background: var(--orange);
+            color: #ffffff;
+        }
+
+        .cal-day.selected-date {
+            outline: 2px solid var(--navy);
+        }
+
+        .cal-date-info {
+            margin-top: 0.95rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Bottom Grid: Upcoming, Previous & Notes */
+        .logs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .log-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .log-card h2 {
+            font-size: 1.18rem;
+            color: var(--navy);
+            margin-bottom: 0.9rem;
+        }
+
+        .lesson-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .lesson-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .lesson-item-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 0.94rem;
+        }
+
+        .lesson-item-meta {
+            color: var(--blue);
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin: 0.2rem 0;
+        }
+
+        .lesson-item-note {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .note-edit-box {
+            margin-top: 0.55rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .note-edit-box textarea {
+            width: 100%;
+            min-height: 62px;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-family: inherit;
+            font-size: 0.86rem;
+            color: var(--text-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 1.25rem;
+            font-size: 0.92rem;
+        }
+
+        footer strong {
+            color: #ffffff;
+        }
+
+        /* Tablet View */
+        @media (max-width: 980px) {
+            .teacher-top-grid,
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile View */
+        @media (max-width: 640px) {
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            nav {
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 1rem;
+                right: 1rem;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                box-shadow: 0 20px 40px rgba(20, 36, 62, 0.16);
+                padding: 0.85rem;
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+                transform-origin: top center;
+                pointer-events: none;
+                visibility: hidden;
+                transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+                z-index: 1001;
+            }
+
+            nav.open {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                pointer-events: auto;
+                visibility: visible;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+            }
+
+            nav ul li {
+                opacity: 0;
+                transform: translateY(6px);
+                transition: opacity 0.22s ease, transform 0.25s ease;
+            }
+
+            nav.open ul li {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            nav.open ul li:nth-child(1) { transition-delay: 0.04s; }
+            nav.open ul li:nth-child(2) { transition-delay: 0.08s; }
+            nav.open ul li:nth-child(3) { transition-delay: 0.12s; }
+            nav.open ul li:nth-child(4) { transition-delay: 0.16s; }
+
+            nav a {
+                display: block;
+                padding: 0.8rem 1rem;
+                border-radius: 12px;
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            .panel-card,
+            .log-card {
+                padding: 1.25rem;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .cal-day {
+                min-height: 46px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/TsugengoLogo1.webp" alt="Tsugengo Logo">
+                <span>TSUGENGO</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="Lesson.html" class="active">Lessons</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="page-hero-inner">
+                <span class="tagline">Lessons &amp; Schedule &bull; レッスン・予約</span>
+                <h1>Lessons &amp; <span>Teacher Schedule</span></h1>
+                <p>Choose a teacher, pick an available time, view lesson dates and days off on the calendar, and track your lesson notes.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-inner">
+                <!-- Teacher Selector + Teacher Info -->
+                <div class="teacher-top-grid">
+                    <div class="teacher-list" id="teacherList" aria-label="Teacher list">
+                        <p class="panel-subtitle">Loading teachers...</p>
+                    </div>
+
+                    <article class="panel-card" id="teacherDetail" aria-live="polite">
+                        <p class="panel-subtitle">Select a teacher to view their profile.</p>
+                    </article>
+                </div>
+
+                <!-- Left: Schedule a Lesson | Right: Interactive Calendar -->
+                <div class="workspace-grid">
+                    <section class="panel-card" aria-label="Schedule a lesson">
+                        <h2 class="panel-title">Available Times &amp; Booking</h2>
+                        <p class="panel-subtitle">Click an available day and time slot, then choose a matching date.</p>
+
+                        <div class="slots-grid" id="availableSlots"></div>
+
+                        <div class="active-lesson-banner" id="activeLessonBanner">
+                            <strong>Lesson Day &amp; Time:</strong> Select a slot below
+                            <span>Choose a time slot and date to schedule your lesson.</span>
+                        </div>
+
+                        <form id="scheduleForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="slotSelect">Day &amp; Time</label>
+                                    <select id="slotSelect" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lessonDateInput">Lesson Date</label>
+                                    <input type="date" id="lessonDateInput" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lessonTopicInput">Lesson Topic (Optional)</label>
+                                <input type="text" id="lessonTopicInput" placeholder="e.g., Daily conversation or Kanji practice">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lessonNoteInput">Lesson Notes (Optional)</label>
+                                <textarea id="lessonNoteInput" rows="2" placeholder="Goals or things to review..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Schedule Lesson</button>
+                            <div class="feedback-msg" id="scheduleFeedback" role="status"></div>
+                        </form>
+                    </section>
+
+                    <section class="panel-card" aria-label="Lesson calendar">
+                        <div class="calendar-top">
+                            <h2 id="calendarMonthLabel">Month Year</h2>
+                            <div class="cal-nav-group">
+                                <button type="button" class="cal-nav-btn" id="prevMonthBtn">&larr; Prev</button>
+                                <button type="button" class="cal-nav-btn" id="nextMonthBtn">Next &rarr;</button>
+                            </div>
+                        </div>
+
+                        <div class="cal-legend">
+                            <span><i class="legend-dot dot-lesson"></i>Lesson Date</span>
+                            <span><i class="legend-dot dot-off"></i>Day Off</span>
+                        </div>
+
+                        <div class="cal-weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+
+                        <div class="cal-days" id="calendarDays"></div>
+
+                        <div class="cal-date-info" id="calendarDateInfo">
+                            Click any date on the calendar to see lesson details or days off.
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Bottom: Upcoming Lessons, Previous Lessons, Lesson Notes -->
+                <div class="logs-grid">
+                    <section class="log-card">
+                        <h2>Upcoming Lessons</h2>
+                        <div id="upcomingList"></div>
+                    </section>
+
+                    <section class="log-card">
+                        <h2>Previous Lessons</h2>
+                        <div id="previousList"></div>
+                    </section>
+
+                    <section class="log-card">
+                        <h2>Lesson Notes</h2>
+                        <div id="notesList"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Tsugengo Language School</strong>. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* Mobile Hamburger Menu + Scroll Lock */
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        const navBackdrop = document.getElementById('navBackdrop');
+
+        let scrollPosition = 0;
+
+        function lockScroll() {
+            scrollPosition = window.scrollY || window.pageYOffset;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollPosition}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
+        }
+
+        function unlockScroll() {
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+            window.scrollTo(0, scrollPosition);
+        }
+
+        function setMenuState(open) {
+            if (window.innerWidth > 640) {
+                mainNav.classList.remove('open');
+                menuToggle.classList.remove('active');
+                navBackdrop.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                if (document.body.style.position === 'fixed') {
+                    unlockScroll();
+                }
+                return;
+            }
+
+            mainNav.classList.toggle('open', open);
+            menuToggle.classList.toggle('active', open);
+            navBackdrop.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+
+            if (open) {
+                lockScroll();
+            } else if (document.body.style.position === 'fixed') {
+                unlockScroll();
+            }
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = !mainNav.classList.contains('open');
+            setMenuState(isOpen);
+        });
+
+        navBackdrop.addEventListener('click', () => {
+            setMenuState(false);
+        });
+
+        mainNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (mainNav.classList.contains('open')) {
+                    setMenuState(false);
+                }
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 640 && mainNav.classList.contains('open')) {
+                setMenuState(false);
+            }
+        });
+
+        /* Lesson Data, Scheduler & Calendar */
+        const STORAGE_KEY = 'tsugengo_lessons_v1';
+
+        const teacherListEl = document.getElementById('teacherList');
+        const teacherDetailEl = document.getElementById('teacherDetail');
+        const availableSlotsEl = document.getElementById('availableSlots');
+        const slotSelectEl = document.getElementById('slotSelect');
+        const lessonDateInputEl = document.getElementById('lessonDateInput');
+        const lessonTopicInputEl = document.getElementById('lessonTopicInput');
+        const lessonNoteInputEl = document.getElementById('lessonNoteInput');
+        const scheduleFormEl = document.getElementById('scheduleForm');
+        const scheduleFeedbackEl = document.getElementById('scheduleFeedback');
+        const activeLessonBannerEl = document.getElementById('activeLessonBanner');
+
+        const calendarMonthLabelEl = document.getElementById('calendarMonthLabel');
+        const calendarDaysEl = document.getElementById('calendarDays');
+        const calendarDateInfoEl = document.getElementById('calendarDateInfo');
+        const prevMonthBtn = document.getElementById('prevMonthBtn');
+        const nextMonthBtn = document.getElementById('nextMonthBtn');
+
+        const upcomingListEl = document.getElementById('upcomingList');
+        const previousListEl = document.getElementById('previousList');
+        const notesListEl = document.getElementById('notesList');
+
+        let schoolData = { daysOff: [], teachers: [] };
+        let selectedTeacherId = null;
+        let selectedSlotIndex = 0;
+        let selectedCalendarDate = null;
+        let currentYear = 2027;
+        let currentMonth = 0; // 0 = January 2027
+
+        const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+        function getInitials(name) {
+            return name
+                .split(' ')
+                .filter(Boolean)
+                .map((part) => part[0])
+                .join('')
+                .slice(0, 2)
+                .toUpperCase();
+        }
+
+        function createAvatar(teacher, className) {
+            const wrapper = document.createElement('div');
+            wrapper.className = className;
+            const isEnglishOnly =
+                teacher.language &&
+                teacher.language.toLowerCase().includes('english') &&
+                !teacher.language.toLowerCase().includes('japanese');
+            if (isEnglishOnly) {
+                wrapper.classList.add('orange-ring');
+            }
+
+            const img = document.createElement('img');
+            img.src = teacher.image;
+            img.alt = `${teacher.name} portrait`;
+            img.onerror = () => {
+                wrapper.textContent = getInitials(teacher.name);
+            };
+
+            wrapper.appendChild(img);
+            return wrapper;
+        }
+
+        function getCurrentTeacher() {
+            return schoolData.teachers.find((t) => t.id === selectedTeacherId) || schoolData.teachers[0];
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(schoolData));
+            } catch (e) {
+                // Ignore storage quota issues
+            }
+        }
+
+        function parseLocalDate(isoDate) {
+            const [y, m, d] = isoDate.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function formatIsoDate(year, monthIndex, day) {
+            const mm = String(monthIndex + 1).padStart(2, '0');
+            const dd = String(day).padStart(2, '0');
+            return `${year}-${mm}-${dd}`;
+        }
+
+        function updateActiveBanner(lessonObj = null) {
+            const teacher = getCurrentTeacher();
+            if (!teacher || !teacher.availableSlots || teacher.availableSlots.length === 0) return;
+
+            const slot = teacher.availableSlots[selectedSlotIndex] || teacher.availableSlots[0];
+            if (lessonObj) {
+                activeLessonBannerEl.innerHTML = `
+                    <strong>Scheduled Lesson:</strong> ${lessonObj.day} &bull; ${lessonObj.time} (${lessonObj.date})
+                    <span>Teacher: ${teacher.name} &mdash; ${lessonObj.topic}</span>
+                `;
+            } else {
+                const chosenDate = lessonDateInputEl.value || 'No date chosen yet';
+                activeLessonBannerEl.innerHTML = `
+                    <strong>Selected Day &amp; Time:</strong> ${slot.day} at ${slot.time}
+                    <span>Teacher: ${teacher.name} &bull; Date: ${chosenDate}</span>
+                `;
+            }
+        }
+
+        function renderTeacherBio(teacher) {
+            const isEnglishOnly =
+                teacher.language &&
+                teacher.language.toLowerCase().includes('english') &&
+                !teacher.language.toLowerCase().includes('japanese');
+
+            teacherDetailEl.innerHTML = '';
+
+            const header = document.createElement('div');
+            header.className = 'detail-header';
+            header.appendChild(createAvatar(teacher, 'detail-avatar'));
+
+            const titleBox = document.createElement('div');
+            titleBox.className = 'detail-title';
+
+            const badge = document.createElement('span');
+            badge.className = isEnglishOnly ? 'card-badge orange' : 'card-badge';
+            badge.textContent = teacher.badge || teacher.language;
+
+            const name = document.createElement('h2');
+            name.textContent = teacher.name;
+
+            const jpName = document.createElement('div');
+            jpName.className = 'jp-name';
+            jpName.textContent = teacher.nameJp || '';
+
+            const exp = document.createElement('div');
+            exp.className = 'experience';
+            exp.textContent = `${teacher.specialty} • ${teacher.experience}`;
+
+            titleBox.append(badge, name, jpName, exp);
+            header.appendChild(titleBox);
+
+            const bio = document.createElement('p');
+            bio.className = 'detail-bio';
+            bio.textContent = teacher.bio;
+
+            const focusList = document.createElement('ul');
+            focusList.className = 'focus-list';
+            (teacher.focus || []).forEach((item) => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                focusList.appendChild(li);
+            });
+
+            teacherDetailEl.append(header, bio, focusList);
+        }
+
+        function renderSlots(teacher) {
+            const slots = teacher.availableSlots || [];
+            if (selectedSlotIndex >= slots.length) {
+                selectedSlotIndex = 0;
+            }
+
+            availableSlotsEl.innerHTML = '';
+            slotSelectEl.innerHTML = '';
+
+            slots.forEach((slot, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = idx === selectedSlotIndex ? 'slot-btn selected' : 'slot-btn';
+                btn.textContent = `${slot.day} • ${slot.time}`;
+                btn.addEventListener('click', () => {
+                    selectedSlotIndex = idx;
+                    slotSelectEl.value = String(idx);
+                    renderSlots(teacher);
+                    updateActiveBanner();
+                });
+                availableSlotsEl.appendChild(btn);
+
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = `${slot.day} - ${slot.time}`;
+                if (idx === selectedSlotIndex) opt.selected = true;
+                slotSelectEl.appendChild(opt);
+            });
+
+            updateActiveBanner();
+        }
+
+        function renderCalendar() {
+            const teacher = getCurrentTeacher();
+            const daysOffSet = new Set(schoolData.daysOff || []);
+            const teacherLessons = (teacher && teacher.scheduledLessons) || [];
+
+            const lessonsByDate = {};
+            teacherLessons.forEach((les) => {
+                if (!lessonsByDate[les.date]) lessonsByDate[les.date] = [];
+                lessonsByDate[les.date].push(les);
+            });
+
+            const monthDate = new Date(currentYear, currentMonth, 1);
+            calendarMonthLabelEl.textContent = monthDate.toLocaleDateString('en-US', {
+                month: 'long',
+                year: 'numeric'
+            });
+
+            const firstWeekday = monthDate.getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            calendarDaysEl.innerHTML = '';
+
+            for (let i = 0; i < firstWeekday; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'cal-day empty';
+                calendarDaysEl.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = formatIsoDate(currentYear, currentMonth, day);
+                const isOff = daysOffSet.has(iso);
+                const dayLessons = lessonsByDate[iso] || [];
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'cal-day';
+                if (isOff) cell.classList.add('day-off');
+                if (dayLessons.length > 0) cell.classList.add('has-lesson');
+                if (selectedCalendarDate === iso) cell.classList.add('selected-date');
+
+                const numSpan = document.createElement('span');
+                numSpan.className = 'day-num';
+                numSpan.textContent = String(day);
+
+                const tagSpan = document.createElement('span');
+                tagSpan.className = 'day-tag';
+                if (isOff) {
+                    tagSpan.textContent = 'Day Off';
+                } else if (dayLessons.length > 0) {
+                    tagSpan.textContent = dayLessons.length > 1 ? `${dayLessons.length} Lessons` : 'Lesson';
+                } else {
+                    tagSpan.textContent = '';
+                }
+
+                cell.append(numSpan, tagSpan);
+
+                cell.addEventListener('click', () => {
+                    selectedCalendarDate = iso;
+                    lessonDateInputEl.value = iso;
+                    updateActiveBanner();
+                    renderCalendar();
+
+                    if (isOff && dayLessons.length === 0) {
+                        calendarDateInfoEl.textContent = `${iso}: School Day Off (no lessons scheduled).`;
+                    } else if (dayLessons.length > 0) {
+                        const summary = dayLessons
+                            .map((l) => `${l.time} — ${l.topic} (${l.status})`)
+                            .join(' | ');
+                        calendarDateInfoEl.textContent = `${iso} (${teacher.name}): ${summary}`;
+                    } else {
+                        const wdName = WEEKDAY_NAMES[parseLocalDate(iso).getDay()];
+                        calendarDateInfoEl.textContent = `${iso} (${wdName}): Open date — ready to schedule.`;
+                    }
+                });
+
+                calendarDaysEl.appendChild(cell);
+            }
+        }
+
+        function renderLogs(teacher) {
+            const lessons = (teacher && teacher.scheduledLessons) || [];
+            const upcoming = lessons.filter((l) => l.status === 'upcoming');
+            const previous = lessons.filter((l) => l.status === 'previous');
+
+            upcomingListEl.innerHTML = '';
+            if (upcoming.length === 0) {
+                upcomingListEl.innerHTML = '<p class="lesson-item-note">No upcoming lessons yet.</p>';
+            } else {
+                upcoming.forEach((l) => {
+                    const item = document.createElement('div');
+                    item.className = 'lesson-item';
+                    item.innerHTML = `
+                        <div class="lesson-item-top"><span>${l.topic}</span><span>${l.date}</span></div>
+                        <div class="lesson-item-meta">${l.day} &bull; ${l.time}</div>
+                        <div class="lesson-item-note">${l.notes || 'No notes added yet.'}</div>
+                    `;
+                    upcomingListEl.appendChild(item);
+                });
+            }
+
+            previousListEl.innerHTML = '';
+            if (previous.length === 0) {
+                previousListEl.innerHTML = '<p class="lesson-item-note">No previous lessons yet.</p>';
+            } else {
+                previous.forEach((l) => {
+                    const item = document.createElement('div');
+                    item.className = 'lesson-item';
+                    item.innerHTML = `
+                        <div class="lesson-item-top"><span>${l.topic}</span><span>${l.date}</span></div>
+                        <div class="lesson-item-meta">${l.day} &bull; ${l.time}</div>
+                        <div class="lesson-item-note">${l.notes || 'No notes recorded.'}</div>
+                    `;
+                    previousListEl.appendChild(item);
+                });
+            }
+
+            notesListEl.innerHTML = '';
+            if (lessons.length === 0) {
+                notesListEl.innerHTML = '<p class="lesson-item-note">No lesson notes available.</p>';
+            } else {
+                lessons.forEach((l, idx) => {
+                    const item = document.createElement('div');
+                    item.className = 'lesson-item';
+
+                    const top = document.createElement('div');
+                    top.className = 'lesson-item-top';
+                    top.innerHTML = `<span>${l.topic}</span><span>${l.date}</span>`;
+
+                    const box = document.createElement('div');
+                    box.className = 'note-edit-box';
+
+                    const ta = document.createElement('textarea');
+                    ta.value = l.notes || '';
+                    ta.placeholder = 'Write lesson notes...';
+
+                    const saveBtn = document.createElement('button');
+                    saveBtn.type = 'button';
+                    saveBtn.className = 'btn btn-small';
+                    saveBtn.textContent = 'Save Note';
+                    saveBtn.addEventListener('click', () => {
+                        l.notes = ta.value.trim();
+                        saveState();
+                        renderLogs(teacher);
+                    });
+
+                    box.append(ta, saveBtn);
+                    item.append(top, box);
+                    notesListEl.appendChild(item);
+                });
+            }
+        }
+
+        function renderTeacherList() {
+            teacherListEl.innerHTML = '';
+            schoolData.teachers.forEach((teacher) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = teacher.id === selectedTeacherId ? 'teacher-option active' : 'teacher-option';
+                btn.appendChild(createAvatar(teacher, 'avatar-circle'));
+
+                const meta = document.createElement('div');
+                meta.className = 'option-meta';
+                meta.innerHTML = `<strong>${teacher.name}</strong><span>${teacher.language}</span>`;
+
+                btn.appendChild(meta);
+                btn.addEventListener('click', () => {
+                    selectedTeacherId = teacher.id;
+                    selectedSlotIndex = 0;
+                    scheduleFeedbackEl.textContent = '';
+                    scheduleFeedbackEl.className = 'feedback-msg';
+                    selectTeacherAndRender();
+                });
+                teacherListEl.appendChild(btn);
+            });
+        }
+
+        function selectTeacherAndRender() {
+            const teacher = getCurrentTeacher();
+            if (!teacher) return;
+            renderTeacherList();
+            renderTeacherBio(teacher);
+            renderSlots(teacher);
+            renderCalendar();
+            renderLogs(teacher);
+        }
+
+        slotSelectEl.addEventListener('change', () => {
+            selectedSlotIndex = Number(slotSelectEl.value) || 0;
+            const teacher = getCurrentTeacher();
+            if (teacher) renderSlots(teacher);
+        });
+
+        lessonDateInputEl.addEventListener('change', () => {
+            selectedCalendarDate = lessonDateInputEl.value || null;
+            if (selectedCalendarDate) {
+                const d = parseLocalDate(selectedCalendarDate);
+                currentYear = d.getFullYear();
+                currentMonth = d.getMonth();
+            }
+            updateActiveBanner();
+            renderCalendar();
+        });
+
+        scheduleFormEl.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const teacher = getCurrentTeacher();
+            if (!teacher) return;
+
+            const slot = (teacher.availableSlots || [])[selectedSlotIndex];
+            const dateStr = lessonDateInputEl.value;
+
+            if (!slot || !dateStr) {
+                scheduleFeedbackEl.textContent = 'Please choose both a time slot and a lesson date.';
+                scheduleFeedbackEl.className = 'feedback-msg err';
+                return;
+            }
+
+            if ((schoolData.daysOff || []).includes(dateStr)) {
+                scheduleFeedbackEl.textContent = `${dateStr} is a scheduled Day Off. Please pick another date.`;
+                scheduleFeedbackEl.className = 'feedback-msg err';
+                return;
+            }
+
+            const chosenWeekday = WEEKDAY_NAMES[parseLocalDate(dateStr).getDay()];
+            if (chosenWeekday !== slot.day) {
+                scheduleFeedbackEl.textContent = `${dateStr} is a ${chosenWeekday}, not a ${slot.day}. Pick a ${slot.day} on the calendar.`;
+                scheduleFeedbackEl.className = 'feedback-msg err';
+                return;
+            }
+
+            const topic = lessonTopicInputEl.value.trim() || `${teacher.language} Practice Lesson`;
+            const notes = lessonNoteInputEl.value.trim() || `Booked ${slot.day} at ${slot.time}.`;
+
+            const newLesson = {
+                date: dateStr,
+                day: slot.day,
+                time: slot.time,
+                topic,
+                status: 'upcoming',
+                notes
+            };
+
+            teacher.scheduledLessons = teacher.scheduledLessons || [];
+            teacher.scheduledLessons.push(newLesson);
+            saveState();
+
+            selectedCalendarDate = dateStr;
+            const d = parseLocalDate(dateStr);
+            currentYear = d.getFullYear();
+            currentMonth = d.getMonth();
+
+            lessonTopicInputEl.value = '';
+            lessonNoteInputEl.value = '';
+
+            scheduleFeedbackEl.textContent = `Booked with ${teacher.name} on ${slot.day}, ${dateStr} at ${slot.time}!`;
+            scheduleFeedbackEl.className = 'feedback-msg ok';
+
+            renderCalendar();
+            renderLogs(teacher);
+            updateActiveBanner(newLesson);
+        });
+
+        prevMonthBtn.addEventListener('click', () => {
+            currentMonth -= 1;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear -= 1;
+            }
+            renderCalendar();
+        });
+
+        nextMonthBtn.addEventListener('click', () => {
+            currentMonth += 1;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear += 1;
+            }
+            renderCalendar();
+        });
+
+        async function initLessonsPage() {
+            try {
+                const response = await fetch('lesson.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const jsonData = await response.json();
+
+                let loadedData = jsonData;
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (parsed && Array.isArray(parsed.teachers) && parsed.teachers.length > 0) {
+                            loadedData = parsed;
+                        }
+                    }
+                } catch (e) {
+                    // Fallback to JSON file
+                }
+
+                schoolData = loadedData;
+                selectedTeacherId = schoolData.teachers[0].id;
+                selectTeacherAndRender();
+            } catch (err) {
+                teacherListEl.innerHTML = '<p class="panel-subtitle">Could not load lesson.json. Use Live Server in VS Code.</p>';
+                teacherDetailEl.innerHTML = '<p class="panel-subtitle">Make sure <strong>lesson.json</strong> is in the same folder as <strong>Lesson.html</strong>.</p>';
+            }
+        }
+
+        initLessonsPage();
+    </script>
+
+</body>
+</html>
